@@ -13,6 +13,11 @@ halls:
   example_hall:
     # base_url を設定すると実サイト取得、未設定ならローカルフィクスチャ
     base_url: null
+  king_hisayama:
+    # キング3久山店。省略時は PS Cube の実データ(c764902)を取得。
+    # base_url: null にするとフィクスチャ経路（オフライン検証用）。
+    # ライブ取得には環境で www.pscube.jp の許可が必要（docs/data-source.md）。
+    base_url: "https://www.pscube.jp/dedamajyoho-P-townDMMpachi/c764902/"
 
 # BigQuery
 bigquery:

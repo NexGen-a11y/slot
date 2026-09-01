@@ -7,17 +7,35 @@
 - **所在地**: 福岡県糟屋郡久山町
 - **規模**: スロット 約753台（福岡最大級）→ ハイエナ分析のサンプル数が豊富
 
-## データ公開ページ（候補）
+## データ公開ページ
+
+公式「台情報データ」ページ (https://nisshin-kanko.co.jp/jackpot/) は**入口だけ**で、
+実データは **PS Cube の外部サービス**上で配信されている（公式ページを解析して判明）:
 
 | ソース | URL | 備考 |
 |---|---|---|
-| キング公式「台情報データ」 | https://nisshin-kanko.co.jp/jackpot/ | 前日・当日＋過去3日。**本命** |
+| キング公式「台情報データ」 | https://nisshin-kanko.co.jp/jackpot/ | 入口ページ（PS Cube へリンク） |
+| **PS Cube 台情報データ** | https://www.pscube.jp/dedamajyoho-P-townDMMpachi/**c764902**/ | **キング3久山店の実データ。本命** |
+
+店舗コードの対応（公式ページのリンクより）:
+
+| 店舗 | PS Cube コード |
+|---|---|
+| **キング3久山店1700** | **c764902** |
+| キング2 | c764901 |
+| 那珂川キング本店1500 | c764903 |
+
+その他の候補ソース:
+
+| ソース | URL | 備考 |
+|---|---|---|
 | p-ken.jp | https://p-ken.jp/p-kinghisayama/top/ | 機種・店舗情報 |
 | DMMぱちタウン | https://p-town.dmm.com/shops/fukuoka/10757 | アプリで台データ表示 |
 
-> ⚠️ 未確認: 公式ページが「当たり間ハマりG数（スランプ / 大当り履歴）」まで
-> 出しているか要検証。ログイン/アプリ必須なら別ソースへ切替。
-> 実装前に **robots.txt と利用規約** を必ず確認する。
+> ⚠️ 未確認: PS Cube ページが「当たり間ハマりG数（スランプ / 大当り履歴）」まで
+> 出しているか、日付指定のクエリ仕様、実 HTML の DOM 構造は**実データ取得後に要検証**。
+> `scrapers/king_hisayama.py` のセレクタ・列マッピングは想定レイアウトに対する暫定実装。
+> 実装前に PS Cube 側の **robots.txt と利用規約** を必ず確認する。
 
 ## この環境（Claude Code on the web）でライブ取得するための設定
 
@@ -33,8 +51,10 @@
    ```
    nisshin-kanko.co.jp
    *.nisshin-kanko.co.jp
+   www.pscube.jp
    ```
-   （p-ken.jp / DMM も使うなら `p-ken.jp` / `p-town.dmm.com` も追加）
+   （実データは `www.pscube.jp` にあるので**必須**。
+   p-ken.jp / DMM も使うなら `p-ken.jp` / `p-town.dmm.com` も追加）
 5. **「Also include default list of common package managers」にチェック**
    （pip 等のインストールを維持するため）
 6. 保存

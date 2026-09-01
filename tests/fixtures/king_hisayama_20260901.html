@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  キング3久山店の「台情報データ」想定レイアウトのサンプル（合成データ）。
+  実データは PS Cube (https://www.pscube.jp/dedamajyoho-P-townDMMpachi/c764902/)
+  上で配信されており、本環境からは egress ポリシーで未取得。
+  ドメイン許可後に実 HTML を取得し、必要なら scrapers/king_hisayama.py の
+  セレクタ・列マッピングをこの構造に合わせて調整する。
+
+  data-history = 当たり間ハマりG数（カンマ区切り）= ハイエナ分析の本命列。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>キング3久山店 台情報データ 2026-09-01</title></head>
+<body>
+  <h1 class="hall-name">キング3久山店1700</h1>
+
+  <table class="daily-data">
+    <thead>
+      <tr>
+        <th>台番号</th><th>機種</th><th>総G数</th><th>BB</th><th>RB</th>
+        <th>ART</th><th>差枚</th><th>最大出玉</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="unit-row"
+          data-dai="1001" data-machine="マイジャグラーV" data-type="A_TYPE" data-maker="北電子"
+          data-history="180,240,95,410,150">
+        <td>1001</td><td>マイジャグラーV</td><td>3120</td><td>9</td><td>7</td><td>0</td><td>+1180</td><td>1650</td>
+      </tr>
+      <tr class="unit-row"
+          data-dai="1002" data-machine="マイジャグラーV" data-type="A_TYPE" data-maker="北電子"
+          data-history="620,300,880">
+        <td>1002</td><td>マイジャグラーV</td><td>1900</td><td>2</td><td>3</td><td>0</td><td>-980</td><td>320</td>
+      </tr>
+      <tr class="unit-row"
+          data-dai="1003" data-machine="アイムジャグラーEX" data-maker="北電子"
+          data-history="330,510,270,140">
+        <td>1003</td><td>アイムジャグラーEX</td><td>2450</td><td>5</td><td>6</td><td>0</td><td>+740</td><td>980</td>
+      </tr>
+      <tr class="unit-row"
+          data-dai="2005" data-machine="スマスロ北斗の拳" data-ceiling="1400" data-maker="サミー"
+          data-history="1380,760,240">
+        <td>2005</td><td>スマスロ北斗の拳</td><td>2380</td><td>0</td><td>0</td><td>3</td><td>+1980</td><td>4200</td>
+      </tr>
+      <tr class="unit-row"
+          data-dai="2006" data-machine="スマスロ北斗の拳" data-ceiling="1400" data-maker="サミー"
+          data-history="1400,1100">
+        <td>2006</td><td>スマスロ北斗の拳</td><td>2500</td><td>0</td><td>0</td><td>2</td><td>+640</td><td>2100</td>
+      </tr>
+      <tr class="unit-row"
+          data-dai="2010" data-machine="スマスロ モンキーターン5" data-ceiling="1500" data-maker="山佐"
+          data-history="900,1490,320">
+        <td>2010</td><td>スマスロ モンキーターン5</td><td>2710</td><td>0</td><td>0</td><td>3</td><td>+2450</td><td>5300</td>
+      </tr>
+      <!-- 履歴が空（当たりなし）の台は bonus_events に出さない -->
+      <tr class="unit-row"
+          data-dai="2011" data-machine="スマスロ モンキーターン5" data-ceiling="1500" data-maker="山佐"
+          data-history="">
+        <td>2011</td><td>スマスロ モンキーターン5</td><td>430</td><td>0</td><td>0</td><td>0</td><td>-860</td><td>0</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

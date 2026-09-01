@@ -72,5 +72,12 @@ python -m pachislot_scraper analyze --machine "機種名"
 
 ## ステータス
 
-🚧 土台構築中。対象ホールが決まり次第、`scrapers/` に実装を追加していく。
-現在はサンプルパーサー (`scrapers/example_hall.py`) で全体フローが通ることを確認できる。
+🚧 土台構築中。
+
+- サンプルパーサー (`scrapers/example_hall.py`) で全体フローが通ることを確認済み。
+- **キング久山**（キング3久山店1700）用スクレイパー `scrapers/king_hisayama.py` を実装。
+  `--hall king_hisayama` で収集できる。実データは PS Cube
+  (`www.pscube.jp/.../c764902/`) 上にあり、この Trusted 環境では egress
+  ブロックされるため、ローカルフィクスチャで動作確認している。
+  ライブ取得には `www.pscube.jp` の許可と実 HTML でのセレクタ検証が必要
+  （[`docs/data-source.md`](docs/data-source.md) 参照）。
