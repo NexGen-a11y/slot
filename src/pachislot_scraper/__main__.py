@@ -25,7 +25,10 @@ def _parse_date(s: str) -> date:
 
 
 def cmd_collect(args: argparse.Namespace) -> int:
-    scraper = get_scraper(args.hall)
+    kwargs = {}
+    if getattr(args, "html", None):
+        kwargs["html_path"] = args.html
+    scraper = get_scraper(args.hall, **kwargs)
     result = scraper.scrape(args.date)
     print(result.summary())
     out = Path(args.out) / args.date.isoformat()
@@ -77,6 +80,8 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--hall", required=True, choices=available_scrapers())
     c.add_argument("--date", type=_parse_date, default=date.today())
     c.add_argument("--out", default=str(DEFAULT_DATA_DIR))
+    c.add_argument("--html", default=None,
+                   help="保存済み HTML を解析（Cloudflare 等でライブ取得不可な環境向け）")
     c.set_defaults(func=cmd_collect)
 
     l = sub.add_parser("load", help="収集結果を BigQuery へロード")
