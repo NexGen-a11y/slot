@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Config / secrets
+config/settings.yaml
+*.local.yaml
+service-account*.json
+gcp-key*.json
+.env
+
+# Scraped data / cache
+data/
+cache/
+*.csv
+*.jsonl
+!tests/**/*.csv
+!tests/**/*.jsonl
+
+# OS
+.DS_Store

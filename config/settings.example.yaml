@@ -1,0 +1,27 @@
+# 設定サンプル。コピーして config/settings.yaml を作成（settings.yaml は .gitignore 済み）。
+
+# HTTP アクセスの行儀
+http:
+  user_agent: "pachislot-scraper/0.1 (+data-analysis)"
+  min_interval_sec: 1.5     # 最低アクセス間隔（秒）。robots の Crawl-delay があれば優先
+  timeout_sec: 20
+  max_retries: 3
+  respect_robots: true      # robots.txt を尊重（原則 true のまま）
+
+# 収集対象ホール（scrapers/ に対応クラスを実装して登録）
+halls:
+  example_hall:
+    # base_url を設定すると実サイト取得、未設定ならローカルフィクスチャ
+    base_url: null
+
+# BigQuery
+bigquery:
+  project: "your-gcp-project"
+  dataset: "pachislot"
+  # 認証はサービスアカウント鍵の環境変数で:
+  #   export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+
+# 分析パラメータ
+analysis:
+  bucket_size: 200          # ハマりG数の集計帯（G）
+  border_hit_rate: 0.5      # この到達→当たり率を超えたらボーダー候補

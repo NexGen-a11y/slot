@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  ダミーのホール公式データページ（構造サンプル）。
+  実サイトはこの通りではない。対象ホールが決まったらセレクタを実データに合わせる。
+  data-history には「当たり間ハマりG数」をカンマ区切りで持たせている。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>本日の台データ 2026-09-01</title></head>
+<body>
+  <h1 class="hall-name">サンプルホール○○店</h1>
+  <div class="hall-meta" data-prefecture="東京都" data-hall-id="example-001"></div>
+
+  <table class="daily-data">
+    <thead>
+      <tr><th>台番号</th><th>機種</th><th>総G数</th><th>BB</th><th>RB</th><th>ART</th><th>差枚</th></tr>
+    </thead>
+    <tbody>
+      <tr class="unit"
+          data-dai="101" data-machine="マイジャグラーV" data-type="A_TYPE"
+          data-history="180,240,95,410,150">
+        <td>101</td><td>マイジャグラーV</td><td>1075</td><td>3</td><td>2</td><td>0</td><td>+520</td>
+      </tr>
+      <tr class="unit"
+          data-dai="102" data-machine="マイジャグラーV" data-type="A_TYPE"
+          data-history="620,300,880">
+        <td>102</td><td>マイジャグラーV</td><td>1800</td><td>1</td><td>2</td><td>0</td><td>-1120</td>
+      </tr>
+      <tr class="unit"
+          data-dai="205" data-machine="スマスロ北斗の拳" data-type="AT" data-ceiling="1400"
+          data-history="1380,760,240">
+        <td>205</td><td>スマスロ北斗の拳</td><td>2380</td><td>0</td><td>0</td><td>3</td><td>+1980</td>
+      </tr>
+      <tr class="unit"
+          data-dai="206" data-machine="スマスロ北斗の拳" data-type="AT" data-ceiling="1400"
+          data-history="1400,1100">
+        <td>206</td><td>スマスロ北斗の拳</td><td>2500</td><td>0</td><td>0</td><td>2</td><td>+640</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

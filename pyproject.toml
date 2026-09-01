@@ -1,0 +1,45 @@
+[project]
+name = "pachislot-scraper"
+version = "0.1.0"
+description = "パチスロのホール公式データを収集し、ハイエナポイントを実データから分析するシステム"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "pyyaml>=6.0",
+    "python-dateutil>=2.9",
+]
+
+[project.optional-dependencies]
+# 動的JSサイト用（必要になったら）
+dynamic = ["playwright>=1.44"]
+# BigQuery 連携
+bigquery = ["google-cloud-bigquery>=3.20"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+pachislot-scraper = "pachislot_scraper.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# DTZ011: CLI の既定日として date.today() を使うのは意図通り
+ignore = ["DTZ011", "DTZ007"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
